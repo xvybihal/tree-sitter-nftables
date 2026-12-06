@@ -1,0 +1,21 @@
+{
+  "grammars": [
+    {
+      "name": "nftables",
+      "camelcase": "Nftables",
+      "scope": "source.nftables",
+      "path": ".",
+      "file-types": ["nft", "nftables.conf"]
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "nftables grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Local"
+      }
+    ]
+  }
+}
