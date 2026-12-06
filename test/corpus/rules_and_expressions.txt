@@ -1,0 +1,190 @@
+==================
+IPv6, CIDR, MAC, hex, bitwise, and raw payload expressions
+==================
+
+table inet filter {
+    chain input {
+        ip6 saddr { ::/0, ::1/128, fe80::/10, ::ffff:192.0.2.1, 2001:db8::1-2001:db8::ff } accept
+        ether saddr aa:bb:cc:dd:ff:ee accept
+        tcp flags & (fin|syn|rst|ack) == syn accept
+        meta mark set ct mark & ~0xff | 0x100
+        @nh,16,8 0x10 accept
+        iifname eth* accept
+    }
+}
+
+---
+
+(source_file
+  (table_declaration
+    family: (family)
+    name: (object_name
+      (identifier))
+    body: (table_block
+      (chain_declaration
+        name: (object_name
+          (identifier))
+        body: (chain_block
+          (rule
+            (protocol)
+            (field_keyword)
+            (set_literal
+              (set_element
+                (cidr
+                  address: (ipv6_address)
+                  prefix: (number)))
+              (set_element
+                (cidr
+                  address: (ipv6_address)
+                  prefix: (number)))
+              (set_element
+                (cidr
+                  address: (ipv6_address)
+                  prefix: (number)))
+              (set_element
+                (ipv6_address))
+              (set_element
+                (range_expression
+                  start: (ipv6_address)
+                  end: (ipv6_address))))
+            (verdict_statement
+              (verdict)))
+          (rule
+            (protocol)
+            (field_keyword)
+            (mac_address)
+            (verdict_statement
+              (verdict)))
+          (rule
+            (protocol)
+            (field_keyword)
+            (operator)
+            (parenthesized_expression
+              (builtin_constant)
+              (operator)
+              (builtin_constant)
+              (operator)
+              (builtin_constant)
+              (operator)
+              (builtin_constant))
+            (operator)
+            (builtin_constant)
+            (verdict_statement
+              (verdict)))
+          (rule
+            (expression_keyword)
+            (field_keyword)
+            (statement_keyword)
+            (expression_keyword)
+            (field_keyword)
+            (operator)
+            (operator)
+            (hex_number)
+            (operator)
+            (hex_number))
+          (rule
+            (raw_payload_expression)
+            (hex_number)
+            (verdict_statement
+              (verdict)))
+          (rule
+            (field_keyword)
+            (wildcard_pattern)
+            (verdict_statement
+              (verdict))))))))
+
+==================
+NAT, anonymous chains, line continuations, and escaped strings
+==================
+
+table inet nat {
+    chain prerouting {
+        type nat hook prerouting priority dstnat; policy accept;
+        dnat ip6 to [2001:db8::1]:8080
+        tcp dport vmap {
+            80 : jump {
+                counter
+                accept
+            }, \
+            443 : goto https_chain,
+        }
+        tcp dport 22 \
+            log prefix "SSH \"drop\": " level warn \
+            drop comment "block ssh"
+    }
+}
+
+---
+
+(source_file
+  (table_declaration
+    family: (family)
+    name: (object_name
+      (identifier))
+    body: (table_block
+      (chain_declaration
+        name: (object_name
+          (identifier))
+        body: (chain_block
+          (chain_hook_spec
+            type: (chain_type)
+            hook: (hook_name)
+            priority: (priority_expression
+              (standard_priority)))
+          (chain_policy
+            verdict: (verdict))
+          (rule
+            (statement_keyword)
+            (protocol)
+            (statement_keyword)
+            (bracketed_expression
+              (ipv6_address))
+            (number))
+          (rule
+            (protocol)
+            (field_keyword)
+            (statement_keyword)
+            (set_literal
+              (map_entry
+                key: (set_element
+                  (number))
+                value: (map_value
+                  (verdict_statement
+                    (verdict)
+                    target: (chain_target
+                      (chain_block
+                        (rule
+                          (statement_keyword))
+                        (rule
+                          (verdict_statement
+                            (verdict))))))))
+              (line_continuation)
+              (map_entry
+                key: (set_element
+                  (number))
+                value: (map_value
+                  (verdict_statement
+                    (verdict)
+                    target: (chain_target
+                      (identifier)))))))
+          (rule
+            (protocol)
+            (field_keyword)
+            (number)
+            (line_continuation)
+            (statement_keyword)
+            (statement_keyword)
+            (string
+              (string_content)
+              (escape_sequence)
+              (string_content)
+              (escape_sequence)
+              (string_content))
+            (statement_keyword)
+            (builtin_constant)
+            (line_continuation)
+            (verdict_statement
+              (verdict))
+            (comment_statement
+              text: (string
+                (string_content)))))))))

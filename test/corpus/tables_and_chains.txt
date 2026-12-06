@@ -1,0 +1,120 @@
+==================
+Tables with flags, comments, and base chains
+==================
+
+table inet filter {
+    flags dormant
+    comment "main table"
+
+    chain input {
+        type filter hook input priority filter + 10; policy drop;
+        flags offload
+        comment "inbound chain"
+        iifname "lo" accept
+    }
+
+    chain helper_chain {
+        counter; accept
+    }
+}
+
+---
+
+(source_file
+  (table_declaration
+    family: (family)
+    name: (object_name
+      (identifier))
+    body: (table_block
+      (flags_statement
+        (flag_item
+          (builtin_constant)))
+      (comment_statement
+        text: (string
+          (string_content)))
+      (chain_declaration
+        name: (object_name
+          (identifier))
+        body: (chain_block
+          (chain_hook_spec
+            type: (chain_type)
+            hook: (hook_name)
+            priority: (priority_expression
+              (standard_priority)
+              (number)))
+          (chain_policy
+            verdict: (verdict))
+          (flags_statement
+            (flag_item
+              (builtin_constant)))
+          (comment_statement
+            text: (string
+              (string_content)))
+          (rule
+            (field_keyword)
+            (string
+              (string_content))
+            (verdict_statement
+              (verdict)))))
+      (chain_declaration
+        name: (object_name
+          (identifier))
+        body: (chain_block
+          (rule
+            (statement_keyword))
+          (rule
+            (verdict_statement
+              (verdict))))))))
+
+==================
+Netdev ingress chain with devices list
+==================
+
+table netdev ingress_filter {
+    chain single {
+        type filter hook ingress device "eth0" priority -500; policy accept;
+    }
+
+    chain multi {
+        type filter hook ingress devices = { eth0, eth1 } priority filter - 10; policy drop;
+    }
+}
+
+---
+
+(source_file
+  (table_declaration
+    family: (family)
+    name: (object_name
+      (identifier))
+    body: (table_block
+      (chain_declaration
+        name: (object_name
+          (identifier))
+        body: (chain_block
+          (chain_hook_spec
+            type: (chain_type)
+            hook: (hook_name)
+            device: (string
+              (string_content))
+            priority: (priority_expression
+              (number)))
+          (chain_policy
+            verdict: (verdict))))
+      (chain_declaration
+        name: (object_name
+          (identifier))
+        body: (chain_block
+          (chain_hook_spec
+            type: (chain_type)
+            hook: (hook_name)
+            devices: (set_literal
+              (set_element
+                (identifier))
+              (set_element
+                (identifier)))
+            priority: (priority_expression
+              (standard_priority)
+              (number)))
+          (chain_policy
+            verdict: (verdict)))))))

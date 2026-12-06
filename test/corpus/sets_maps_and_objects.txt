@@ -1,0 +1,274 @@
+==================
+Named sets and maps with options and elements
+==================
+
+table inet filter {
+    set blocklist {
+        type ipv4_addr
+        flags interval, timeout
+        timeout 1h
+        gc-interval 10m
+        size 65536
+        policy memory
+        auto-merge
+        counter
+        comment "blocked hosts"
+        elements = {
+            192.0.2.0/24,
+            198.51.100.1 timeout 5m expires 4m59s comment "scanner",
+        }
+    }
+
+    map port_vmap {
+        typeof meta l4proto . th dport : verdict
+        elements = {
+            tcp . 22 : accept,
+            tcp . 80 : jump http_chain,
+            * : drop,
+        }
+    }
+
+    map compact_map {
+        type inet_service : ipv4_addr
+        elements = { 80:192.0.2.1 }
+    }
+}
+
+---
+
+(source_file
+  (table_declaration
+    family: (family)
+    name: (object_name
+      (identifier))
+    body: (table_block
+      (set_declaration
+        name: (object_name
+          (identifier))
+        body: (set_block
+          (type_spec
+            key: (type_expression
+              (data_type)))
+          (flags_statement
+            (flag_item
+              (builtin_constant))
+            (flag_item
+              (builtin_constant)))
+          (timeout_statement
+            (duration))
+          (gc_interval_statement
+            (duration))
+          (size_statement
+            (number))
+          (policy_statement
+            (builtin_constant))
+          (auto_merge_statement)
+          (set_stateful_statement
+            (statement_keyword))
+          (comment_statement
+            text: (string
+              (string_content)))
+          (elements_statement
+            (set_literal
+              (set_element
+                (cidr
+                  address: (ipv4_address)
+                  prefix: (number)))
+              (set_element
+                (ipv4_address)
+                (field_keyword)
+                (duration)
+                (field_keyword)
+                (duration)
+                (comment_statement
+                  text: (string
+                    (string_content))))))))
+      (map_declaration
+        name: (object_name
+          (identifier))
+        body: (map_block
+          (typeof_spec
+            key: (typeof_expression
+              (expression_keyword)
+              (field_keyword)
+              (protocol)
+              (field_keyword))
+            value: (typeof_expression
+              (data_type)))
+          (elements_statement
+            (set_literal
+              (map_entry
+                key: (set_element
+                  (protocol)
+                  (operator)
+                  (number))
+                value: (map_value
+                  (verdict_statement
+                    (verdict))))
+              (map_entry
+                key: (set_element
+                  (protocol)
+                  (operator)
+                  (number))
+                value: (map_value
+                  (verdict_statement
+                    (verdict)
+                    target: (chain_target
+                      (identifier)))))
+              (map_entry
+                key: (set_element
+                  (wildcard))
+                value: (map_value
+                  (verdict_statement
+                    (verdict))))))))
+      (map_declaration
+        name: (object_name
+          (identifier))
+        body: (map_block
+          (type_spec
+            key: (type_expression
+              (data_type))
+            value: (type_expression
+              (data_type)))
+          (elements_statement
+            (set_literal
+              (map_entry
+                key: (set_element
+                  (number))
+                value: (map_value
+                  (ipv4_address))))))))))
+
+==================
+Flowtables and stateful objects
+==================
+
+table inet filter {
+    flowtable fastpath {
+        hook ingress priority filter
+        devices = { eth0, eth1 }
+        flags offload
+        counter
+    }
+
+    counter http_cnt {
+        packets 0 bytes 0
+        comment "http"
+    }
+
+    quota monthly {
+        over 100 gbytes used 0 bytes
+    }
+
+    ct helper ftp-standard {
+        type "ftp" protocol tcp
+        l3proto inet
+    }
+
+    ct timeout aggressive-tcp {
+        protocol tcp
+        l3proto inet
+        policy = { established : 100, close : 10 }
+    }
+
+    secmark ssh_server {
+        "system_u:object_r:ssh_server_packet_t:s0"
+    }
+}
+
+---
+
+(source_file
+  (table_declaration
+    family: (family)
+    name: (object_name
+      (identifier))
+    body: (table_block
+      (flowtable_declaration
+        name: (object_name
+          (identifier))
+        body: (flowtable_block
+          (flowtable_hook_spec
+            hook: (hook_name)
+            priority: (priority_expression
+              (standard_priority)))
+          (devices_statement
+            (set_literal
+              (set_element
+                (identifier))
+              (set_element
+                (identifier))))
+          (flags_statement
+            (flag_item
+              (builtin_constant)))
+          (set_stateful_statement
+            (statement_keyword))))
+      (stateful_object_declaration
+        kind: (stateful_object_kind)
+        name: (object_name
+          (identifier))
+        body: (object_block
+          (object_property
+            (field_keyword)
+            (number)
+            (field_keyword)
+            (number))
+          (comment_statement
+            text: (string
+              (string_content)))))
+      (stateful_object_declaration
+        kind: (stateful_object_kind)
+        name: (object_name
+          (identifier))
+        body: (object_block
+          (object_property
+            (statement_keyword)
+            (number)
+            (builtin_constant)
+            (statement_keyword)
+            (number)
+            (field_keyword))))
+      (stateful_object_declaration
+        kind: (stateful_object_kind)
+        name: (object_name
+          (identifier))
+        body: (object_block
+          (object_property
+            (field_keyword)
+            (string
+              (string_content))
+            (field_keyword)
+            (protocol))
+          (object_property
+            (field_keyword)
+            (protocol))))
+      (stateful_object_declaration
+        kind: (stateful_object_kind)
+        name: (object_name
+          (identifier))
+        body: (object_block
+          (object_property
+            (field_keyword)
+            (protocol))
+          (object_property
+            (field_keyword)
+            (protocol))
+          (object_policy_statement
+            (set_literal
+              (map_entry
+                key: (set_element
+                  (builtin_constant))
+                value: (map_value
+                  (number)))
+              (map_entry
+                key: (set_element
+                  (identifier))
+                value: (map_value
+                  (number)))))))
+      (stateful_object_declaration
+        kind: (stateful_object_kind)
+        name: (object_name
+          (identifier))
+        body: (object_block
+          (object_property
+            (string
+              (string_content))))))))

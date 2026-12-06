@@ -1,30 +1,27 @@
 [
   {
-    "type": "block",
+    "type": "auto_merge_statement",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "bracketed_expression",
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
-      "required": false,
+      "multiple": false,
+      "required": true,
       "types": [
-        {
-          "type": "block",
-          "named": true
-        },
-        {
-          "type": "command",
-          "named": true
-        },
-        {
-          "type": "family",
-          "named": true
-        },
         {
           "type": "identifier",
           "named": true
         },
         {
-          "type": "keyword",
+          "type": "ipv4_address",
+          "named": true
+        },
+        {
+          "type": "ipv6_address",
           "named": true
         },
         {
@@ -32,7 +29,188 @@
           "named": true
         },
         {
-          "type": "punctuation",
+          "type": "variable",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "builtin_constant",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "chain_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "chain_hook_spec",
+          "named": true
+        },
+        {
+          "type": "chain_policy",
+          "named": true
+        },
+        {
+          "type": "comment_statement",
+          "named": true
+        },
+        {
+          "type": "define_statement",
+          "named": true
+        },
+        {
+          "type": "flags_statement",
+          "named": true
+        },
+        {
+          "type": "include_statement",
+          "named": true
+        },
+        {
+          "type": "rule",
+          "named": true
+        },
+        {
+          "type": "undefine_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "chain_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "chain_block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "chain_hook_spec",
+    "named": true,
+    "fields": {
+      "device": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          },
+          {
+            "type": "wildcard_pattern",
+            "named": true
+          }
+        ]
+      },
+      "devices": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "set_literal",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "hook": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "hook_name",
+            "named": true
+          }
+        ]
+      },
+      "priority": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "priority_expression",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "chain_type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "chain_policy",
+    "named": true,
+    "fields": {
+      "verdict": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "verdict",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "chain_target",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "chain_block",
+          "named": true
+        },
+        {
+          "type": "identifier",
           "named": true
         },
         {
@@ -40,14 +218,627 @@
           "named": true
         },
         {
-          "type": "verdict",
+          "type": "variable",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "command",
+    "type": "chain_type",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "cidr",
+    "named": true,
+    "fields": {
+      "address": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "ipv4_address",
+            "named": true
+          },
+          {
+            "type": "ipv6_address",
+            "named": true
+          }
+        ]
+      },
+      "prefix": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "number",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "comment_statement",
+    "named": true,
+    "fields": {
+      "text": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "data_type",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "define_statement",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "define_value",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "define_value",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bracketed_expression",
+          "named": true
+        },
+        {
+          "type": "builtin_constant",
+          "named": true
+        },
+        {
+          "type": "cidr",
+          "named": true
+        },
+        {
+          "type": "comment_statement",
+          "named": true
+        },
+        {
+          "type": "duration",
+          "named": true
+        },
+        {
+          "type": "expression_keyword",
+          "named": true
+        },
+        {
+          "type": "field_keyword",
+          "named": true
+        },
+        {
+          "type": "hex_number",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "ipv4_address",
+          "named": true
+        },
+        {
+          "type": "ipv6_address",
+          "named": true
+        },
+        {
+          "type": "mac_address",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "protocol",
+          "named": true
+        },
+        {
+          "type": "range_expression",
+          "named": true
+        },
+        {
+          "type": "raw_payload_expression",
+          "named": true
+        },
+        {
+          "type": "set_literal",
+          "named": true
+        },
+        {
+          "type": "set_reference",
+          "named": true
+        },
+        {
+          "type": "statement_keyword",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        },
+        {
+          "type": "verdict_statement",
+          "named": true
+        },
+        {
+          "type": "wildcard",
+          "named": true
+        },
+        {
+          "type": "wildcard_pattern",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "delete_command",
+    "named": true,
+    "fields": {
+      "command": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command",
+            "named": true
+          }
+        ]
+      },
+      "family": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "family",
+            "named": true
+          }
+        ]
+      },
+      "handle": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "number",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      },
+      "table": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "stateful_object_kind",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "describe_command",
+    "named": true,
+    "fields": {
+      "command": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bracketed_expression",
+          "named": true
+        },
+        {
+          "type": "builtin_constant",
+          "named": true
+        },
+        {
+          "type": "cidr",
+          "named": true
+        },
+        {
+          "type": "comment_statement",
+          "named": true
+        },
+        {
+          "type": "duration",
+          "named": true
+        },
+        {
+          "type": "expression_keyword",
+          "named": true
+        },
+        {
+          "type": "field_keyword",
+          "named": true
+        },
+        {
+          "type": "hex_number",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "ipv4_address",
+          "named": true
+        },
+        {
+          "type": "ipv6_address",
+          "named": true
+        },
+        {
+          "type": "mac_address",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "protocol",
+          "named": true
+        },
+        {
+          "type": "range_expression",
+          "named": true
+        },
+        {
+          "type": "raw_payload_expression",
+          "named": true
+        },
+        {
+          "type": "set_literal",
+          "named": true
+        },
+        {
+          "type": "set_reference",
+          "named": true
+        },
+        {
+          "type": "statement_keyword",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        },
+        {
+          "type": "verdict_statement",
+          "named": true
+        },
+        {
+          "type": "wildcard",
+          "named": true
+        },
+        {
+          "type": "wildcard_pattern",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "devices_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "set_literal",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "element_command",
+    "named": true,
+    "fields": {
+      "command": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command",
+            "named": true
+          }
+        ]
+      },
+      "family": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "family",
+            "named": true
+          }
+        ]
+      },
+      "set": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      },
+      "table": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "set_literal",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "elements_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "set_literal",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "export_command",
+    "named": true,
+    "fields": {
+      "command": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bracketed_expression",
+          "named": true
+        },
+        {
+          "type": "builtin_constant",
+          "named": true
+        },
+        {
+          "type": "cidr",
+          "named": true
+        },
+        {
+          "type": "comment_statement",
+          "named": true
+        },
+        {
+          "type": "duration",
+          "named": true
+        },
+        {
+          "type": "expression_keyword",
+          "named": true
+        },
+        {
+          "type": "field_keyword",
+          "named": true
+        },
+        {
+          "type": "hex_number",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "ipv4_address",
+          "named": true
+        },
+        {
+          "type": "ipv6_address",
+          "named": true
+        },
+        {
+          "type": "mac_address",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "protocol",
+          "named": true
+        },
+        {
+          "type": "range_expression",
+          "named": true
+        },
+        {
+          "type": "raw_payload_expression",
+          "named": true
+        },
+        {
+          "type": "set_literal",
+          "named": true
+        },
+        {
+          "type": "set_reference",
+          "named": true
+        },
+        {
+          "type": "statement_keyword",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        },
+        {
+          "type": "verdict_statement",
+          "named": true
+        },
+        {
+          "type": "wildcard",
+          "named": true
+        },
+        {
+          "type": "wildcard_pattern",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "expression_keyword",
     "named": true,
     "fields": {}
   },
@@ -57,9 +848,1737 @@
     "fields": {}
   },
   {
-    "type": "keyword",
+    "type": "field_keyword",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "flag_item",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "builtin_constant",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "flags_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "flag_item",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "flowtable_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "comment_statement",
+          "named": true
+        },
+        {
+          "type": "define_statement",
+          "named": true
+        },
+        {
+          "type": "devices_statement",
+          "named": true
+        },
+        {
+          "type": "flags_statement",
+          "named": true
+        },
+        {
+          "type": "flowtable_hook_spec",
+          "named": true
+        },
+        {
+          "type": "include_statement",
+          "named": true
+        },
+        {
+          "type": "set_stateful_statement",
+          "named": true
+        },
+        {
+          "type": "undefine_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "flowtable_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "flowtable_block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "flowtable_hook_spec",
+    "named": true,
+    "fields": {
+      "hook": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "hook_name",
+            "named": true
+          }
+        ]
+      },
+      "priority": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "priority_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "flush_command",
+    "named": true,
+    "fields": {
+      "command": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command",
+            "named": true
+          }
+        ]
+      },
+      "family": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "family",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      },
+      "table": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "gc_interval_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "duration",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "hook_name",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "include_statement",
+    "named": true,
+    "fields": {
+      "path": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "list_command",
+    "named": true,
+    "fields": {
+      "command": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command",
+            "named": true
+          }
+        ]
+      },
+      "family": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "family",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      },
+      "table": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "stateful_object_kind",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        },
+        {
+          "type": "wildcard_pattern",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "map_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "auto_merge_statement",
+          "named": true
+        },
+        {
+          "type": "comment_statement",
+          "named": true
+        },
+        {
+          "type": "define_statement",
+          "named": true
+        },
+        {
+          "type": "elements_statement",
+          "named": true
+        },
+        {
+          "type": "flags_statement",
+          "named": true
+        },
+        {
+          "type": "gc_interval_statement",
+          "named": true
+        },
+        {
+          "type": "include_statement",
+          "named": true
+        },
+        {
+          "type": "policy_statement",
+          "named": true
+        },
+        {
+          "type": "set_stateful_statement",
+          "named": true
+        },
+        {
+          "type": "size_statement",
+          "named": true
+        },
+        {
+          "type": "timeout_statement",
+          "named": true
+        },
+        {
+          "type": "type_spec",
+          "named": true
+        },
+        {
+          "type": "typeof_spec",
+          "named": true
+        },
+        {
+          "type": "undefine_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "map_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "map_block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "map_entry",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "set_element",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "map_value",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "map_value",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bracketed_expression",
+          "named": true
+        },
+        {
+          "type": "builtin_constant",
+          "named": true
+        },
+        {
+          "type": "cidr",
+          "named": true
+        },
+        {
+          "type": "comment_statement",
+          "named": true
+        },
+        {
+          "type": "duration",
+          "named": true
+        },
+        {
+          "type": "expression_keyword",
+          "named": true
+        },
+        {
+          "type": "field_keyword",
+          "named": true
+        },
+        {
+          "type": "hex_number",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "ipv4_address",
+          "named": true
+        },
+        {
+          "type": "ipv6_address",
+          "named": true
+        },
+        {
+          "type": "mac_address",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "protocol",
+          "named": true
+        },
+        {
+          "type": "range_expression",
+          "named": true
+        },
+        {
+          "type": "raw_payload_expression",
+          "named": true
+        },
+        {
+          "type": "set_literal",
+          "named": true
+        },
+        {
+          "type": "set_reference",
+          "named": true
+        },
+        {
+          "type": "statement_keyword",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        },
+        {
+          "type": "verdict_statement",
+          "named": true
+        },
+        {
+          "type": "wildcard",
+          "named": true
+        },
+        {
+          "type": "wildcard_pattern",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "monitor_command",
+    "named": true,
+    "fields": {
+      "command": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bracketed_expression",
+          "named": true
+        },
+        {
+          "type": "builtin_constant",
+          "named": true
+        },
+        {
+          "type": "cidr",
+          "named": true
+        },
+        {
+          "type": "comment_statement",
+          "named": true
+        },
+        {
+          "type": "duration",
+          "named": true
+        },
+        {
+          "type": "expression_keyword",
+          "named": true
+        },
+        {
+          "type": "field_keyword",
+          "named": true
+        },
+        {
+          "type": "hex_number",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "ipv4_address",
+          "named": true
+        },
+        {
+          "type": "ipv6_address",
+          "named": true
+        },
+        {
+          "type": "mac_address",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "protocol",
+          "named": true
+        },
+        {
+          "type": "range_expression",
+          "named": true
+        },
+        {
+          "type": "raw_payload_expression",
+          "named": true
+        },
+        {
+          "type": "set_literal",
+          "named": true
+        },
+        {
+          "type": "set_reference",
+          "named": true
+        },
+        {
+          "type": "statement_keyword",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        },
+        {
+          "type": "verdict_statement",
+          "named": true
+        },
+        {
+          "type": "wildcard",
+          "named": true
+        },
+        {
+          "type": "wildcard_pattern",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "object_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "comment_statement",
+          "named": true
+        },
+        {
+          "type": "define_statement",
+          "named": true
+        },
+        {
+          "type": "include_statement",
+          "named": true
+        },
+        {
+          "type": "object_policy_statement",
+          "named": true
+        },
+        {
+          "type": "object_property",
+          "named": true
+        },
+        {
+          "type": "undefine_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "object_name",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "object_policy_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "set_literal",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "object_property",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bracketed_expression",
+          "named": true
+        },
+        {
+          "type": "builtin_constant",
+          "named": true
+        },
+        {
+          "type": "cidr",
+          "named": true
+        },
+        {
+          "type": "comment_statement",
+          "named": true
+        },
+        {
+          "type": "duration",
+          "named": true
+        },
+        {
+          "type": "expression_keyword",
+          "named": true
+        },
+        {
+          "type": "field_keyword",
+          "named": true
+        },
+        {
+          "type": "hex_number",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "ipv4_address",
+          "named": true
+        },
+        {
+          "type": "ipv6_address",
+          "named": true
+        },
+        {
+          "type": "mac_address",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "protocol",
+          "named": true
+        },
+        {
+          "type": "range_expression",
+          "named": true
+        },
+        {
+          "type": "raw_payload_expression",
+          "named": true
+        },
+        {
+          "type": "set_literal",
+          "named": true
+        },
+        {
+          "type": "set_reference",
+          "named": true
+        },
+        {
+          "type": "statement_keyword",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        },
+        {
+          "type": "verdict_statement",
+          "named": true
+        },
+        {
+          "type": "wildcard",
+          "named": true
+        },
+        {
+          "type": "wildcard_pattern",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "operator",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "parenthesized_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bracketed_expression",
+          "named": true
+        },
+        {
+          "type": "builtin_constant",
+          "named": true
+        },
+        {
+          "type": "cidr",
+          "named": true
+        },
+        {
+          "type": "comment_statement",
+          "named": true
+        },
+        {
+          "type": "duration",
+          "named": true
+        },
+        {
+          "type": "expression_keyword",
+          "named": true
+        },
+        {
+          "type": "field_keyword",
+          "named": true
+        },
+        {
+          "type": "hex_number",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "ipv4_address",
+          "named": true
+        },
+        {
+          "type": "ipv6_address",
+          "named": true
+        },
+        {
+          "type": "mac_address",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "protocol",
+          "named": true
+        },
+        {
+          "type": "range_expression",
+          "named": true
+        },
+        {
+          "type": "raw_payload_expression",
+          "named": true
+        },
+        {
+          "type": "set_literal",
+          "named": true
+        },
+        {
+          "type": "set_reference",
+          "named": true
+        },
+        {
+          "type": "statement_keyword",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        },
+        {
+          "type": "verdict_statement",
+          "named": true
+        },
+        {
+          "type": "wildcard",
+          "named": true
+        },
+        {
+          "type": "wildcard_pattern",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "policy_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "builtin_constant",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "priority_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "standard_priority",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "protocol",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "range_expression",
+    "named": true,
+    "fields": {
+      "end": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "hex_number",
+            "named": true
+          },
+          {
+            "type": "ipv4_address",
+            "named": true
+          },
+          {
+            "type": "ipv6_address",
+            "named": true
+          },
+          {
+            "type": "mac_address",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "start": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "hex_number",
+            "named": true
+          },
+          {
+            "type": "ipv4_address",
+            "named": true
+          },
+          {
+            "type": "ipv6_address",
+            "named": true
+          },
+          {
+            "type": "mac_address",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "rename_command",
+    "named": true,
+    "fields": {
+      "command": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command",
+            "named": true
+          }
+        ]
+      },
+      "family": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "family",
+            "named": true
+          }
+        ]
+      },
+      "new_name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      },
+      "old_name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      },
+      "table": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "reset_command",
+    "named": true,
+    "fields": {
+      "command": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command",
+            "named": true
+          }
+        ]
+      },
+      "family": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "family",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      },
+      "table": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "rule",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bracketed_expression",
+          "named": true
+        },
+        {
+          "type": "builtin_constant",
+          "named": true
+        },
+        {
+          "type": "cidr",
+          "named": true
+        },
+        {
+          "type": "comment_statement",
+          "named": true
+        },
+        {
+          "type": "duration",
+          "named": true
+        },
+        {
+          "type": "expression_keyword",
+          "named": true
+        },
+        {
+          "type": "field_keyword",
+          "named": true
+        },
+        {
+          "type": "hex_number",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "ipv4_address",
+          "named": true
+        },
+        {
+          "type": "ipv6_address",
+          "named": true
+        },
+        {
+          "type": "mac_address",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "protocol",
+          "named": true
+        },
+        {
+          "type": "range_expression",
+          "named": true
+        },
+        {
+          "type": "raw_payload_expression",
+          "named": true
+        },
+        {
+          "type": "set_literal",
+          "named": true
+        },
+        {
+          "type": "set_reference",
+          "named": true
+        },
+        {
+          "type": "statement_keyword",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        },
+        {
+          "type": "verdict_statement",
+          "named": true
+        },
+        {
+          "type": "wildcard",
+          "named": true
+        },
+        {
+          "type": "wildcard_pattern",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "rule_command",
+    "named": true,
+    "fields": {
+      "chain": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      },
+      "command": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command",
+            "named": true
+          }
+        ]
+      },
+      "family": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "family",
+            "named": true
+          }
+        ]
+      },
+      "handle": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "number",
+            "named": true
+          }
+        ]
+      },
+      "table": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "rule",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "set_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "auto_merge_statement",
+          "named": true
+        },
+        {
+          "type": "comment_statement",
+          "named": true
+        },
+        {
+          "type": "define_statement",
+          "named": true
+        },
+        {
+          "type": "elements_statement",
+          "named": true
+        },
+        {
+          "type": "flags_statement",
+          "named": true
+        },
+        {
+          "type": "gc_interval_statement",
+          "named": true
+        },
+        {
+          "type": "include_statement",
+          "named": true
+        },
+        {
+          "type": "policy_statement",
+          "named": true
+        },
+        {
+          "type": "set_stateful_statement",
+          "named": true
+        },
+        {
+          "type": "size_statement",
+          "named": true
+        },
+        {
+          "type": "timeout_statement",
+          "named": true
+        },
+        {
+          "type": "type_spec",
+          "named": true
+        },
+        {
+          "type": "typeof_spec",
+          "named": true
+        },
+        {
+          "type": "undefine_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "set_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "set_block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "set_element",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "bracketed_expression",
+          "named": true
+        },
+        {
+          "type": "builtin_constant",
+          "named": true
+        },
+        {
+          "type": "cidr",
+          "named": true
+        },
+        {
+          "type": "comment_statement",
+          "named": true
+        },
+        {
+          "type": "duration",
+          "named": true
+        },
+        {
+          "type": "expression_keyword",
+          "named": true
+        },
+        {
+          "type": "field_keyword",
+          "named": true
+        },
+        {
+          "type": "hex_number",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "ipv4_address",
+          "named": true
+        },
+        {
+          "type": "ipv6_address",
+          "named": true
+        },
+        {
+          "type": "mac_address",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "protocol",
+          "named": true
+        },
+        {
+          "type": "range_expression",
+          "named": true
+        },
+        {
+          "type": "raw_payload_expression",
+          "named": true
+        },
+        {
+          "type": "set_literal",
+          "named": true
+        },
+        {
+          "type": "set_reference",
+          "named": true
+        },
+        {
+          "type": "statement_keyword",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        },
+        {
+          "type": "verdict_statement",
+          "named": true
+        },
+        {
+          "type": "wildcard",
+          "named": true
+        },
+        {
+          "type": "wildcard_pattern",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "set_literal",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "map_entry",
+          "named": true
+        },
+        {
+          "type": "set_element",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "set_stateful_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "bracketed_expression",
+          "named": true
+        },
+        {
+          "type": "builtin_constant",
+          "named": true
+        },
+        {
+          "type": "cidr",
+          "named": true
+        },
+        {
+          "type": "comment_statement",
+          "named": true
+        },
+        {
+          "type": "duration",
+          "named": true
+        },
+        {
+          "type": "expression_keyword",
+          "named": true
+        },
+        {
+          "type": "field_keyword",
+          "named": true
+        },
+        {
+          "type": "hex_number",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "ipv4_address",
+          "named": true
+        },
+        {
+          "type": "ipv6_address",
+          "named": true
+        },
+        {
+          "type": "mac_address",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "protocol",
+          "named": true
+        },
+        {
+          "type": "range_expression",
+          "named": true
+        },
+        {
+          "type": "raw_payload_expression",
+          "named": true
+        },
+        {
+          "type": "set_literal",
+          "named": true
+        },
+        {
+          "type": "set_reference",
+          "named": true
+        },
+        {
+          "type": "statement_keyword",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        },
+        {
+          "type": "verdict_statement",
+          "named": true
+        },
+        {
+          "type": "wildcard",
+          "named": true
+        },
+        {
+          "type": "wildcard_pattern",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "size_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "source_file",
@@ -71,23 +2590,265 @@
       "required": false,
       "types": [
         {
-          "type": "block",
+          "type": "define_statement",
           "named": true
         },
         {
-          "type": "command",
+          "type": "delete_command",
           "named": true
         },
         {
-          "type": "family",
+          "type": "describe_command",
           "named": true
         },
         {
-          "type": "identifier",
+          "type": "element_command",
           "named": true
         },
         {
-          "type": "keyword",
+          "type": "export_command",
+          "named": true
+        },
+        {
+          "type": "flush_command",
+          "named": true
+        },
+        {
+          "type": "include_statement",
+          "named": true
+        },
+        {
+          "type": "list_command",
+          "named": true
+        },
+        {
+          "type": "monitor_command",
+          "named": true
+        },
+        {
+          "type": "rename_command",
+          "named": true
+        },
+        {
+          "type": "reset_command",
+          "named": true
+        },
+        {
+          "type": "rule_command",
+          "named": true
+        },
+        {
+          "type": "shebang",
+          "named": true
+        },
+        {
+          "type": "table_declaration",
+          "named": true
+        },
+        {
+          "type": "top_level_chain_declaration",
+          "named": true
+        },
+        {
+          "type": "top_level_flowtable_declaration",
+          "named": true
+        },
+        {
+          "type": "top_level_map_declaration",
+          "named": true
+        },
+        {
+          "type": "top_level_set_declaration",
+          "named": true
+        },
+        {
+          "type": "top_level_stateful_object_declaration",
+          "named": true
+        },
+        {
+          "type": "undefine_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "standard_priority",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "stateful_object_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_block",
+            "named": true
+          }
+        ]
+      },
+      "kind": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "stateful_object_kind",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "stateful_object_kind",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "statement_keyword",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "string",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "escape_sequence",
+          "named": true
+        },
+        {
+          "type": "string_content",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "table_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "chain_declaration",
+          "named": true
+        },
+        {
+          "type": "comment_statement",
+          "named": true
+        },
+        {
+          "type": "define_statement",
+          "named": true
+        },
+        {
+          "type": "flags_statement",
+          "named": true
+        },
+        {
+          "type": "flowtable_declaration",
+          "named": true
+        },
+        {
+          "type": "include_statement",
+          "named": true
+        },
+        {
+          "type": "map_declaration",
+          "named": true
+        },
+        {
+          "type": "set_declaration",
+          "named": true
+        },
+        {
+          "type": "stateful_object_declaration",
+          "named": true
+        },
+        {
+          "type": "undefine_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "table_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "table_block",
+            "named": true
+          }
+        ]
+      },
+      "command": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "command",
+            "named": true
+          }
+        ]
+      },
+      "family": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "family",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "timeout_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "duration",
           "named": true
         },
         {
@@ -95,13 +2856,447 @@
           "named": true
         },
         {
-          "type": "punctuation",
+          "type": "variable",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "top_level_chain_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "chain_block",
+            "named": true
+          }
+        ]
+      },
+      "command": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "command",
+            "named": true
+          }
+        ]
+      },
+      "family": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "family",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      },
+      "table": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "top_level_flowtable_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "flowtable_block",
+            "named": true
+          }
+        ]
+      },
+      "command": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "command",
+            "named": true
+          }
+        ]
+      },
+      "family": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "family",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      },
+      "table": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "top_level_map_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "map_block",
+            "named": true
+          }
+        ]
+      },
+      "command": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "command",
+            "named": true
+          }
+        ]
+      },
+      "family": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "family",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      },
+      "table": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "top_level_set_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "set_block",
+            "named": true
+          }
+        ]
+      },
+      "command": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "command",
+            "named": true
+          }
+        ]
+      },
+      "family": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "family",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      },
+      "table": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "top_level_stateful_object_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "object_block",
+            "named": true
+          }
+        ]
+      },
+      "command": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "command",
+            "named": true
+          }
+        ]
+      },
+      "family": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "family",
+            "named": true
+          }
+        ]
+      },
+      "kind": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "stateful_object_kind",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      },
+      "table": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "type_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "data_type",
           "named": true
         },
         {
-          "type": "string",
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "type_spec",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_expression",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "typeof_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "data_type",
           "named": true
         },
+        {
+          "type": "expression_keyword",
+          "named": true
+        },
+        {
+          "type": "field_keyword",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "protocol",
+          "named": true
+        },
+        {
+          "type": "raw_payload_expression",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "typeof_spec",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "typeof_expression",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "typeof_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "undefine_statement",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "verdict_statement",
+    "named": true,
+    "fields": {
+      "target": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "chain_target",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
         {
           "type": "verdict",
           "named": true
@@ -110,12 +3305,103 @@
     }
   },
   {
-    "type": "verdict",
-    "named": true,
-    "fields": {}
+    "type": "!",
+    "named": false
   },
   {
-    "type": "accept",
+    "type": "!=",
+    "named": false
+  },
+  {
+    "type": "\"",
+    "named": false
+  },
+  {
+    "type": "&",
+    "named": false
+  },
+  {
+    "type": "(",
+    "named": false
+  },
+  {
+    "type": ")",
+    "named": false
+  },
+  {
+    "type": "+",
+    "named": false
+  },
+  {
+    "type": ",",
+    "named": false
+  },
+  {
+    "type": "-",
+    "named": false
+  },
+  {
+    "type": ".",
+    "named": false
+  },
+  {
+    "type": "/",
+    "named": false
+  },
+  {
+    "type": ":",
+    "named": false
+  },
+  {
+    "type": ";",
+    "named": false
+  },
+  {
+    "type": "<",
+    "named": false
+  },
+  {
+    "type": "<<",
+    "named": false
+  },
+  {
+    "type": "<=",
+    "named": false
+  },
+  {
+    "type": "=",
+    "named": false
+  },
+  {
+    "type": "==",
+    "named": false
+  },
+  {
+    "type": ">",
+    "named": false
+  },
+  {
+    "type": ">=",
+    "named": false
+  },
+  {
+    "type": ">>",
+    "named": false
+  },
+  {
+    "type": "[",
+    "named": false
+  },
+  {
+    "type": "]",
+    "named": false
+  },
+  {
+    "type": "^",
+    "named": false
+  },
+  {
+    "type": "ack",
     "named": false
   },
   {
@@ -123,7 +3409,67 @@
     "named": false
   },
   {
+    "type": "addr-unreachable",
+    "named": false
+  },
+  {
+    "type": "admin-prohibited",
+    "named": false
+  },
+  {
+    "type": "ah",
+    "named": false
+  },
+  {
+    "type": "alert",
+    "named": false
+  },
+  {
+    "type": "all",
+    "named": false
+  },
+  {
+    "type": "and",
+    "named": false
+  },
+  {
+    "type": "anycast",
+    "named": false
+  },
+  {
     "type": "arp",
+    "named": false
+  },
+  {
+    "type": "arpop",
+    "named": false
+  },
+  {
+    "type": "assured",
+    "named": false
+  },
+  {
+    "type": "audit",
+    "named": false
+  },
+  {
+    "type": "auto-merge",
+    "named": false
+  },
+  {
+    "type": "avgpkt",
+    "named": false
+  },
+  {
+    "type": "bitmask",
+    "named": false
+  },
+  {
+    "type": "blackhole",
+    "named": false
+  },
+  {
+    "type": "boolean",
     "named": false
   },
   {
@@ -131,8 +3477,73 @@
     "named": false
   },
   {
+    "type": "broadcast",
+    "named": false
+  },
+  {
+    "type": "burst",
+    "named": false
+  },
+  {
+    "type": "bypass",
+    "named": false
+  },
+  {
+    "type": "bytes",
+    "named": false
+  },
+  {
+    "type": "cfi",
+    "named": false
+  },
+  {
+    "type": "cgroup",
+    "named": false
+  },
+  {
+    "type": "cgroupsv2",
+    "named": false
+  },
+  {
+    "type": "cgroupv2",
+    "named": false
+  },
+  {
     "type": "chain",
     "named": false
+  },
+  {
+    "type": "chains",
+    "named": false
+  },
+  {
+    "type": "check",
+    "named": false
+  },
+  {
+    "type": "checksum",
+    "named": false
+  },
+  {
+    "type": "chunk",
+    "named": false
+  },
+  {
+    "type": "classid",
+    "named": false
+  },
+  {
+    "type": "code",
+    "named": false
+  },
+  {
+    "type": "command",
+    "named": true
+  },
+  {
+    "type": "comment",
+    "named": false,
+    "extra": true
   },
   {
     "type": "comment",
@@ -140,7 +3551,15 @@
     "extra": true
   },
   {
-    "type": "continue",
+    "type": "comp",
+    "named": false
+  },
+  {
+    "type": "confirmed",
+    "named": false
+  },
+  {
+    "type": "count",
     "named": false
   },
   {
@@ -148,7 +3567,19 @@
     "named": false
   },
   {
-    "type": "create",
+    "type": "counters",
+    "named": false
+  },
+  {
+    "type": "cpi",
+    "named": false
+  },
+  {
+    "type": "cpu",
+    "named": false
+  },
+  {
+    "type": "crit",
     "named": false
   },
   {
@@ -156,7 +3587,47 @@
     "named": false
   },
   {
+    "type": "ct_dir",
+    "named": false
+  },
+  {
+    "type": "ct_event",
+    "named": false
+  },
+  {
+    "type": "ct_label",
+    "named": false
+  },
+  {
+    "type": "ct_state",
+    "named": false
+  },
+  {
+    "type": "ct_status",
+    "named": false
+  },
+  {
+    "type": "cwr",
+    "named": false
+  },
+  {
     "type": "daddr",
+    "named": false
+  },
+  {
+    "type": "day",
+    "named": false
+  },
+  {
+    "type": "dccp",
+    "named": false
+  },
+  {
+    "type": "dccp_pkttype",
+    "named": false
+  },
+  {
+    "type": "debug",
     "named": false
   },
   {
@@ -164,7 +3635,31 @@
     "named": false
   },
   {
+    "type": "dei",
+    "named": false
+  },
+  {
     "type": "delete",
+    "named": false
+  },
+  {
+    "type": "destination-unreachable",
+    "named": false
+  },
+  {
+    "type": "devgroup",
+    "named": false
+  },
+  {
+    "type": "device",
+    "named": false
+  },
+  {
+    "type": "devices",
+    "named": false
+  },
+  {
+    "type": "direction",
     "named": false
   },
   {
@@ -172,11 +3667,55 @@
     "named": false
   },
   {
+    "type": "doff",
+    "named": false
+  },
+  {
     "type": "dport",
     "named": false
   },
   {
-    "type": "drop",
+    "type": "dscp",
+    "named": false
+  },
+  {
+    "type": "dst",
+    "named": false
+  },
+  {
+    "type": "dstnat",
+    "named": false
+  },
+  {
+    "type": "dup",
+    "named": false
+  },
+  {
+    "type": "duration",
+    "named": true
+  },
+  {
+    "type": "dying",
+    "named": false
+  },
+  {
+    "type": "echo-reply",
+    "named": false
+  },
+  {
+    "type": "echo-request",
+    "named": false
+  },
+  {
+    "type": "ecn",
+    "named": false
+  },
+  {
+    "type": "egress",
+    "named": false
+  },
+  {
+    "type": "elem",
     "named": false
   },
   {
@@ -188,15 +3727,219 @@
     "named": false
   },
   {
+    "type": "emerg",
+    "named": false
+  },
+  {
+    "type": "eol",
+    "named": false
+  },
+  {
+    "type": "eq",
+    "named": false
+  },
+  {
+    "type": "err",
+    "named": false
+  },
+  {
+    "type": "escape_sequence",
+    "named": true
+  },
+  {
+    "type": "esp",
+    "named": false
+  },
+  {
+    "type": "established",
+    "named": false
+  },
+  {
+    "type": "eth",
+    "named": false
+  },
+  {
+    "type": "ether",
+    "named": false
+  },
+  {
+    "type": "ether_addr",
+    "named": false
+  },
+  {
+    "type": "ethertype",
+    "named": false
+  },
+  {
+    "type": "event",
+    "named": false
+  },
+  {
+    "type": "exists",
+    "named": false
+  },
+  {
+    "type": "expectation",
+    "named": false
+  },
+  {
+    "type": "expectations",
+    "named": false
+  },
+  {
+    "type": "expected",
+    "named": false
+  },
+  {
+    "type": "expiration",
+    "named": false
+  },
+  {
+    "type": "expires",
+    "named": false
+  },
+  {
+    "type": "exthdr",
+    "named": false
+  },
+  {
+    "type": "false",
+    "named": false
+  },
+  {
+    "type": "fanout",
+    "named": false
+  },
+  {
+    "type": "fib",
+    "named": false
+  },
+  {
+    "type": "fib_addr",
+    "named": false
+  },
+  {
+    "type": "filter",
+    "named": false
+  },
+  {
+    "type": "fin",
+    "named": false
+  },
+  {
     "type": "flags",
     "named": false
   },
   {
-    "type": "flush",
+    "type": "flow",
     "named": false
   },
   {
-    "type": "goto",
+    "type": "flowlabel",
+    "named": false
+  },
+  {
+    "type": "flowtable",
+    "named": false
+  },
+  {
+    "type": "flowtables",
+    "named": false
+  },
+  {
+    "type": "forward",
+    "named": false
+  },
+  {
+    "type": "frag",
+    "named": false
+  },
+  {
+    "type": "frag-off",
+    "named": false
+  },
+  {
+    "type": "from",
+    "named": false
+  },
+  {
+    "type": "fullcone",
+    "named": false
+  },
+  {
+    "type": "fully-random",
+    "named": false
+  },
+  {
+    "type": "fwd",
+    "named": false
+  },
+  {
+    "type": "gateway",
+    "named": false
+  },
+  {
+    "type": "gbytes",
+    "named": false
+  },
+  {
+    "type": "gc-interval",
+    "named": false
+  },
+  {
+    "type": "ge",
+    "named": false
+  },
+  {
+    "type": "geneve",
+    "named": false
+  },
+  {
+    "type": "gid",
+    "named": false
+  },
+  {
+    "type": "gre",
+    "named": false
+  },
+  {
+    "type": "gretap",
+    "named": false
+  },
+  {
+    "type": "group",
+    "named": false
+  },
+  {
+    "type": "gt",
+    "named": false
+  },
+  {
+    "type": "handle",
+    "named": false
+  },
+  {
+    "type": "hbh",
+    "named": false
+  },
+  {
+    "type": "hdrlength",
+    "named": false
+  },
+  {
+    "type": "helper",
+    "named": false
+  },
+  {
+    "type": "helpers",
+    "named": false
+  },
+  {
+    "type": "hex_number",
+    "named": true
+  },
+  {
+    "type": "hlen",
     "named": false
   },
   {
@@ -204,7 +3947,51 @@
     "named": false
   },
   {
+    "type": "hooks",
+    "named": false
+  },
+  {
+    "type": "hoplimit",
+    "named": false
+  },
+  {
+    "type": "host",
+    "named": false
+  },
+  {
+    "type": "host-prohibited",
+    "named": false
+  },
+  {
+    "type": "host-unreachable",
+    "named": false
+  },
+  {
+    "type": "hour",
+    "named": false
+  },
+  {
+    "type": "htype",
+    "named": false
+  },
+  {
+    "type": "ibridgename",
+    "named": false
+  },
+  {
+    "type": "ibriport",
+    "named": false
+  },
+  {
     "type": "icmp",
+    "named": false
+  },
+  {
+    "type": "icmp_code",
+    "named": false
+  },
+  {
+    "type": "icmp_type",
     "named": false
   },
   {
@@ -212,11 +3999,63 @@
     "named": false
   },
   {
+    "type": "icmpv6_code",
+    "named": false
+  },
+  {
+    "type": "icmpv6_type",
+    "named": false
+  },
+  {
+    "type": "icmpx",
+    "named": false
+  },
+  {
+    "type": "icmpx_code",
+    "named": false
+  },
+  {
+    "type": "id",
+    "named": false
+  },
+  {
     "type": "identifier",
     "named": true
   },
   {
+    "type": "iface_index",
+    "named": false
+  },
+  {
+    "type": "iface_type",
+    "named": false
+  },
+  {
+    "type": "ifname",
+    "named": false
+  },
+  {
+    "type": "igmp",
+    "named": false
+  },
+  {
+    "type": "igmp_type",
+    "named": false
+  },
+  {
+    "type": "ih",
+    "named": false
+  },
+  {
     "type": "iif",
+    "named": false
+  },
+  {
+    "type": "iifgroup",
+    "named": false
+  },
+  {
+    "type": "iifkind",
     "named": false
   },
   {
@@ -224,7 +4063,23 @@
     "named": false
   },
   {
+    "type": "iiftype",
+    "named": false
+  },
+  {
+    "type": "in",
+    "named": false
+  },
+  {
+    "type": "inc",
+    "named": false
+  },
+  {
     "type": "include",
+    "named": false
+  },
+  {
+    "type": "index",
     "named": false
   },
   {
@@ -232,7 +4087,35 @@
     "named": false
   },
   {
-    "type": "insert",
+    "type": "inet_proto",
+    "named": false
+  },
+  {
+    "type": "inet_service",
+    "named": false
+  },
+  {
+    "type": "info",
+    "named": false
+  },
+  {
+    "type": "ingress",
+    "named": false
+  },
+  {
+    "type": "input",
+    "named": false
+  },
+  {
+    "type": "integer",
+    "named": false
+  },
+  {
+    "type": "interval",
+    "named": false
+  },
+  {
+    "type": "invalid",
     "named": false
   },
   {
@@ -244,7 +4127,83 @@
     "named": false
   },
   {
-    "type": "jump",
+    "type": "ip6tnl",
+    "named": false
+  },
+  {
+    "type": "ipip",
+    "named": false
+  },
+  {
+    "type": "ipsec",
+    "named": false
+  },
+  {
+    "type": "ipv4",
+    "named": false
+  },
+  {
+    "type": "ipv4_addr",
+    "named": false
+  },
+  {
+    "type": "ipv4_address",
+    "named": true
+  },
+  {
+    "type": "ipv6",
+    "named": false
+  },
+  {
+    "type": "ipv6-icmp",
+    "named": false
+  },
+  {
+    "type": "ipv6_addr",
+    "named": false
+  },
+  {
+    "type": "ipv6_address",
+    "named": true
+  },
+  {
+    "type": "jhash",
+    "named": false
+  },
+  {
+    "type": "kbytes",
+    "named": false
+  },
+  {
+    "type": "l3proto",
+    "named": false
+  },
+  {
+    "type": "l4proto",
+    "named": false
+  },
+  {
+    "type": "label",
+    "named": false
+  },
+  {
+    "type": "last",
+    "named": false
+  },
+  {
+    "type": "le",
+    "named": false
+  },
+  {
+    "type": "len",
+    "named": false
+  },
+  {
+    "type": "length",
+    "named": false
+  },
+  {
+    "type": "level",
     "named": false
   },
   {
@@ -252,7 +4211,16 @@
     "named": false
   },
   {
-    "type": "list",
+    "type": "limits",
+    "named": false
+  },
+  {
+    "type": "line_continuation",
+    "named": true,
+    "extra": true
+  },
+  {
+    "type": "local",
     "named": false
   },
   {
@@ -260,7 +4228,31 @@
     "named": false
   },
   {
+    "type": "lshift",
+    "named": false
+  },
+  {
+    "type": "lt",
+    "named": false
+  },
+  {
+    "type": "mac_address",
+    "named": true
+  },
+  {
+    "type": "mangle",
+    "named": false
+  },
+  {
     "type": "map",
+    "named": false
+  },
+  {
+    "type": "maps",
+    "named": false
+  },
+  {
+    "type": "mark",
     "named": false
   },
   {
@@ -268,7 +4260,159 @@
     "named": false
   },
   {
+    "type": "maxseg",
+    "named": false
+  },
+  {
+    "type": "mbytes",
+    "named": false
+  },
+  {
+    "type": "meta",
+    "named": false
+  },
+  {
+    "type": "meter",
+    "named": false
+  },
+  {
+    "type": "meters",
+    "named": false
+  },
+  {
+    "type": "mh",
+    "named": false
+  },
+  {
+    "type": "mh_type",
+    "named": false
+  },
+  {
+    "type": "minute",
+    "named": false
+  },
+  {
+    "type": "missing",
+    "named": false
+  },
+  {
+    "type": "mld-listener-done",
+    "named": false
+  },
+  {
+    "type": "mld-listener-query",
+    "named": false
+  },
+  {
+    "type": "mld-listener-report",
+    "named": false
+  },
+  {
+    "type": "mld2-listener-report",
+    "named": false
+  },
+  {
+    "type": "mod",
+    "named": false
+  },
+  {
+    "type": "mptcp",
+    "named": false
+  },
+  {
+    "type": "mss",
+    "named": false
+  },
+  {
+    "type": "mtu",
+    "named": false
+  },
+  {
+    "type": "multicast",
+    "named": false
+  },
+  {
+    "type": "name",
+    "named": false
+  },
+  {
+    "type": "nat",
+    "named": false
+  },
+  {
+    "type": "nd-neighbor-advert",
+    "named": false
+  },
+  {
+    "type": "nd-neighbor-solicit",
+    "named": false
+  },
+  {
+    "type": "nd-router-advert",
+    "named": false
+  },
+  {
+    "type": "nd-router-solicit",
+    "named": false
+  },
+  {
+    "type": "ne",
+    "named": false
+  },
+  {
+    "type": "net-prohibited",
+    "named": false
+  },
+  {
+    "type": "net-unreachable",
+    "named": false
+  },
+  {
     "type": "netdev",
+    "named": false
+  },
+  {
+    "type": "new",
+    "named": false
+  },
+  {
+    "type": "nexthdr",
+    "named": false
+  },
+  {
+    "type": "nf_proto",
+    "named": false
+  },
+  {
+    "type": "nfproto",
+    "named": false
+  },
+  {
+    "type": "nftrace",
+    "named": false
+  },
+  {
+    "type": "no-route",
+    "named": false
+  },
+  {
+    "type": "nop",
+    "named": false
+  },
+  {
+    "type": "not",
+    "named": false
+  },
+  {
+    "type": "notice",
+    "named": false
+  },
+  {
+    "type": "notrack",
+    "named": false
+  },
+  {
+    "type": "num",
     "named": false
   },
   {
@@ -276,7 +4420,39 @@
     "named": true
   },
   {
+    "type": "numgen",
+    "named": false
+  },
+  {
+    "type": "obridgename",
+    "named": false
+  },
+  {
+    "type": "obriport",
+    "named": false
+  },
+  {
+    "type": "off",
+    "named": false
+  },
+  {
+    "type": "offload",
+    "named": false
+  },
+  {
+    "type": "offset",
+    "named": false
+  },
+  {
     "type": "oif",
+    "named": false
+  },
+  {
+    "type": "oifgroup",
+    "named": false
+  },
+  {
+    "type": "oifkind",
     "named": false
   },
   {
@@ -284,7 +4460,107 @@
     "named": false
   },
   {
+    "type": "oiftype",
+    "named": false
+  },
+  {
+    "type": "on",
+    "named": false
+  },
+  {
+    "type": "operation",
+    "named": false
+  },
+  {
+    "type": "option",
+    "named": false
+  },
+  {
+    "type": "or",
+    "named": false
+  },
+  {
+    "type": "original",
+    "named": false
+  },
+  {
+    "type": "osf",
+    "named": false
+  },
+  {
+    "type": "other",
+    "named": false
+  },
+  {
+    "type": "out",
+    "named": false
+  },
+  {
+    "type": "output",
+    "named": false
+  },
+  {
+    "type": "over",
+    "named": false
+  },
+  {
+    "type": "packet",
+    "named": false
+  },
+  {
+    "type": "packet-too-big",
+    "named": false
+  },
+  {
+    "type": "packets",
+    "named": false
+  },
+  {
+    "type": "parameter-problem",
+    "named": false
+  },
+  {
+    "type": "pcp",
+    "named": false
+  },
+  {
+    "type": "persistent",
+    "named": false
+  },
+  {
+    "type": "pkt_type",
+    "named": false
+  },
+  {
+    "type": "pkttype",
+    "named": false
+  },
+  {
+    "type": "plen",
+    "named": false
+  },
+  {
     "type": "policy",
+    "named": false
+  },
+  {
+    "type": "port-unreachable",
+    "named": false
+  },
+  {
+    "type": "position",
+    "named": false
+  },
+  {
+    "type": "postrouting",
+    "named": false
+  },
+  {
+    "type": "prefix",
+    "named": false
+  },
+  {
+    "type": "prerouting",
     "named": false
   },
   {
@@ -292,11 +4568,67 @@
     "named": false
   },
   {
-    "type": "punctuation",
-    "named": true
+    "type": "prohibit",
+    "named": false
+  },
+  {
+    "type": "prot-unreachable",
+    "named": false
+  },
+  {
+    "type": "proto-dst",
+    "named": false
+  },
+  {
+    "type": "proto-src",
+    "named": false
+  },
+  {
+    "type": "protocol",
+    "named": false
+  },
+  {
+    "type": "psh",
+    "named": false
+  },
+  {
+    "type": "ptype",
+    "named": false
+  },
+  {
+    "type": "queue-threshold",
+    "named": false
+  },
+  {
+    "type": "quota",
+    "named": false
+  },
+  {
+    "type": "quotas",
+    "named": false
+  },
+  {
+    "type": "random",
+    "named": false
   },
   {
     "type": "rate",
+    "named": false
+  },
+  {
+    "type": "raw",
+    "named": false
+  },
+  {
+    "type": "raw_payload_expression",
+    "named": true
+  },
+  {
+    "type": "realm",
+    "named": false
+  },
+  {
+    "type": "redefine",
     "named": false
   },
   {
@@ -304,15 +4636,47 @@
     "named": false
   },
   {
-    "type": "reject",
+    "type": "related",
     "named": false
   },
   {
-    "type": "replace",
+    "type": "reply",
     "named": false
   },
   {
-    "type": "return",
+    "type": "reqid",
+    "named": false
+  },
+  {
+    "type": "reset",
+    "named": false
+  },
+  {
+    "type": "route",
+    "named": false
+  },
+  {
+    "type": "rshift",
+    "named": false
+  },
+  {
+    "type": "rst",
+    "named": false
+  },
+  {
+    "type": "rt",
+    "named": false
+  },
+  {
+    "type": "rtclassid",
+    "named": false
+  },
+  {
+    "type": "rule",
+    "named": false
+  },
+  {
+    "type": "rules",
     "named": false
   },
   {
@@ -320,7 +4684,71 @@
     "named": false
   },
   {
+    "type": "sack-perm",
+    "named": false
+  },
+  {
+    "type": "sack0",
+    "named": false
+  },
+  {
+    "type": "sack1",
+    "named": false
+  },
+  {
+    "type": "sack2",
+    "named": false
+  },
+  {
+    "type": "sack3",
+    "named": false
+  },
+  {
     "type": "saddr",
+    "named": false
+  },
+  {
+    "type": "sctp",
+    "named": false
+  },
+  {
+    "type": "sdif",
+    "named": false
+  },
+  {
+    "type": "sdifname",
+    "named": false
+  },
+  {
+    "type": "secmark",
+    "named": false
+  },
+  {
+    "type": "secmarks",
+    "named": false
+  },
+  {
+    "type": "second",
+    "named": false
+  },
+  {
+    "type": "secpath",
+    "named": false
+  },
+  {
+    "type": "security",
+    "named": false
+  },
+  {
+    "type": "seed",
+    "named": false
+  },
+  {
+    "type": "seen-reply",
+    "named": false
+  },
+  {
+    "type": "sequence",
     "named": false
   },
   {
@@ -328,7 +4756,43 @@
     "named": false
   },
   {
+    "type": "set_reference",
+    "named": true
+  },
+  {
+    "type": "sets",
+    "named": false
+  },
+  {
+    "type": "shebang",
+    "named": true
+  },
+  {
+    "type": "size",
+    "named": false
+  },
+  {
+    "type": "skgid",
+    "named": false
+  },
+  {
+    "type": "skuid",
+    "named": false
+  },
+  {
+    "type": "snaplen",
+    "named": false
+  },
+  {
     "type": "snat",
+    "named": false
+  },
+  {
+    "type": "socket",
+    "named": false
+  },
+  {
+    "type": "spi",
     "named": false
   },
   {
@@ -336,19 +4800,115 @@
     "named": false
   },
   {
+    "type": "srcnat",
+    "named": false
+  },
+  {
     "type": "state",
     "named": false
   },
   {
+    "type": "status",
+    "named": false
+  },
+  {
     "type": "string",
+    "named": false
+  },
+  {
+    "type": "string_content",
     "named": true
+  },
+  {
+    "type": "symhash",
+    "named": false
+  },
+  {
+    "type": "syn",
+    "named": false
+  },
+  {
+    "type": "synproxy",
+    "named": false
+  },
+  {
+    "type": "synproxys",
+    "named": false
   },
   {
     "type": "table",
     "named": false
   },
   {
+    "type": "tables",
+    "named": false
+  },
+  {
     "type": "tcp",
+    "named": false
+  },
+  {
+    "type": "tcp-reset",
+    "named": false
+  },
+  {
+    "type": "tcp_flag",
+    "named": false
+  },
+  {
+    "type": "th",
+    "named": false
+  },
+  {
+    "type": "time",
+    "named": false
+  },
+  {
+    "type": "time-exceeded",
+    "named": false
+  },
+  {
+    "type": "timeout",
+    "named": false
+  },
+  {
+    "type": "timeouts",
+    "named": false
+  },
+  {
+    "type": "timestamp",
+    "named": false
+  },
+  {
+    "type": "to",
+    "named": false
+  },
+  {
+    "type": "tproxy",
+    "named": false
+  },
+  {
+    "type": "transparent",
+    "named": false
+  },
+  {
+    "type": "true",
+    "named": false
+  },
+  {
+    "type": "tsecr",
+    "named": false
+  },
+  {
+    "type": "tsval",
+    "named": false
+  },
+  {
+    "type": "ttl",
+    "named": false
+  },
+  {
+    "type": "tunnel",
     "named": false
   },
   {
@@ -364,11 +4924,155 @@
     "named": false
   },
   {
+    "type": "udplite",
+    "named": false
+  },
+  {
+    "type": "uid",
+    "named": false
+  },
+  {
+    "type": "undefine",
+    "named": false
+  },
+  {
+    "type": "unicast",
+    "named": false
+  },
+  {
+    "type": "unreachable",
+    "named": false
+  },
+  {
+    "type": "unspec",
+    "named": false
+  },
+  {
+    "type": "until",
+    "named": false
+  },
+  {
+    "type": "untracked",
+    "named": false
+  },
+  {
+    "type": "update",
+    "named": false
+  },
+  {
+    "type": "urg",
+    "named": false
+  },
+  {
+    "type": "urgptr",
+    "named": false
+  },
+  {
+    "type": "used",
+    "named": false
+  },
+  {
+    "type": "variable",
+    "named": true
+  },
+  {
+    "type": "verdict",
+    "named": false
+  },
+  {
+    "type": "verdict",
+    "named": true
+  },
+  {
+    "type": "version",
+    "named": false
+  },
+  {
+    "type": "vlan",
+    "named": false
+  },
+  {
+    "type": "vmap",
+    "named": false
+  },
+  {
+    "type": "vni",
+    "named": false
+  },
+  {
+    "type": "vsid",
+    "named": false
+  },
+  {
+    "type": "vtag",
+    "named": false
+  },
+  {
+    "type": "vxlan",
+    "named": false
+  },
+  {
+    "type": "warn",
+    "named": false
+  },
+  {
+    "type": "week",
+    "named": false
+  },
+  {
+    "type": "wildcard",
+    "named": false
+  },
+  {
+    "type": "wildcard",
+    "named": true
+  },
+  {
+    "type": "wildcard_pattern",
+    "named": true
+  },
+  {
+    "type": "window",
+    "named": false
+  },
+  {
+    "type": "with",
+    "named": false
+  },
+  {
+    "type": "wscale",
+    "named": false
+  },
+  {
+    "type": "xfrm",
+    "named": false
+  },
+  {
+    "type": "xor",
+    "named": false
+  },
+  {
+    "type": "xt",
+    "named": false
+  },
+  {
+    "type": "zone",
+    "named": false
+  },
+  {
     "type": "{",
     "named": false
   },
   {
+    "type": "|",
+    "named": false
+  },
+  {
     "type": "}",
+    "named": false
+  },
+  {
+    "type": "~",
     "named": false
   }
 ]

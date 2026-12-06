@@ -1,0 +1,215 @@
+==================
+Shebang, comments, and mid-file hash-bang
+==================
+#!/usr/sbin/nft -f
+# Top comment
+flush ruleset
+#! Mid-file comment
+
+---
+
+(source_file
+  (shebang)
+  (comment)
+  (flush_command
+    command: (command))
+  (comment))
+
+==================
+Include, define, redefine, and undefine
+==================
+
+include "/etc/nftables.d/*.nft"
+define wan = "eth0"
+define ports = { 22, 80, 443, 1000-2000 }
+redefine wan = eth0.100
+undefine wan
+
+---
+
+(source_file
+  (include_statement
+    path: (string
+      (string_content)))
+  (define_statement
+    name: (object_name
+      (identifier))
+    value: (define_value
+      (string
+        (string_content))))
+  (define_statement
+    name: (object_name
+      (identifier))
+    value: (define_value
+      (set_literal
+        (set_element
+          (number))
+        (set_element
+          (number))
+        (set_element
+          (number))
+        (set_element
+          (range_expression
+            start: (number)
+            end: (number))))))
+  (define_statement
+    name: (object_name
+      (identifier))
+    value: (define_value
+      (identifier)))
+  (undefine_statement
+    name: (object_name
+      (identifier))))
+
+==================
+Management and imperative commands
+==================
+
+flush ruleset inet
+flush table inet filter
+flush chain inet filter input
+delete table filter
+destroy table inet old_table
+add table inet dynamic_tbl
+add chain inet dynamic_tbl custom { type filter hook input priority -100; policy accept; }
+add rule inet dynamic_tbl custom index 0 ip saddr 10.0.0.1 accept
+insert rule inet dynamic_tbl custom position 1 tcp dport 8080 drop
+replace rule inet dynamic_tbl custom handle 5 accept
+delete rule inet dynamic_tbl custom handle 5
+add element inet filter blocklist { 203.0.113.5 timeout 10m }
+rename chain inet dynamic_tbl custom custom_v2
+list ruleset inet
+list hooks inet device eth0
+reset counters inet filter
+describe ct_state
+
+---
+
+(source_file
+  (flush_command
+    command: (command)
+    family: (family))
+  (flush_command
+    command: (command)
+    family: (family)
+    table: (object_name
+      (identifier)))
+  (flush_command
+    command: (command)
+    family: (family)
+    table: (object_name
+      (identifier))
+    name: (object_name
+      (identifier)))
+  (delete_command
+    command: (command)
+    table: (object_name
+      (identifier)))
+  (delete_command
+    command: (command)
+    family: (family)
+    table: (object_name
+      (identifier)))
+  (table_declaration
+    command: (command)
+    family: (family)
+    name: (object_name
+      (identifier)))
+  (top_level_chain_declaration
+    command: (command)
+    family: (family)
+    table: (object_name
+      (identifier))
+    name: (object_name
+      (identifier))
+    body: (chain_block
+      (chain_hook_spec
+        type: (chain_type)
+        hook: (hook_name)
+        priority: (priority_expression
+          (number)))
+      (chain_policy
+        verdict: (verdict))))
+  (rule_command
+    command: (command)
+    family: (family)
+    table: (object_name
+      (identifier))
+    chain: (object_name
+      (identifier))
+    handle: (number)
+    (rule
+      (protocol)
+      (field_keyword)
+      (ipv4_address)
+      (verdict_statement
+        (verdict))))
+  (rule_command
+    command: (command)
+    family: (family)
+    table: (object_name
+      (identifier))
+    chain: (object_name
+      (identifier))
+    handle: (number)
+    (rule
+      (protocol)
+      (field_keyword)
+      (number)
+      (verdict_statement
+        (verdict))))
+  (rule_command
+    command: (command)
+    family: (family)
+    table: (object_name
+      (identifier))
+    chain: (object_name
+      (identifier))
+    handle: (number)
+    (rule
+      (verdict_statement
+        (verdict))))
+  (rule_command
+    command: (command)
+    family: (family)
+    table: (object_name
+      (identifier))
+    chain: (object_name
+      (identifier))
+    handle: (number))
+  (element_command
+    command: (command)
+    family: (family)
+    table: (object_name
+      (identifier))
+    set: (object_name
+      (identifier))
+    (set_literal
+      (set_element
+        (ipv4_address)
+        (field_keyword)
+        (duration))))
+  (rename_command
+    command: (command)
+    family: (family)
+    table: (object_name
+      (identifier))
+    old_name: (object_name
+      (identifier))
+    new_name: (object_name
+      (identifier)))
+  (list_command
+    command: (command)
+    family: (family))
+  (list_command
+    command: (command)
+    family: (family)
+    (identifier))
+  (reset_command
+    command: (command)
+    family: (family)
+    table: (object_name
+      (identifier)))
+  (describe_command
+    command: (command)
+    (identifier)))
