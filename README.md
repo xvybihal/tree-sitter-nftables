@@ -23,7 +23,7 @@ tree-sitter test
 
 ## Related
 
-- [zed-nftables](https://github.com/xvybihal/zed-nftables) — Zed editor extension using this grammar.
+- [zed-nftables](https://tangled.org/vybihal.cz/zed-nftables) — Zed editor extension using this grammar.
 
 ## License
 
